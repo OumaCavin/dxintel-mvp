@@ -14,6 +14,8 @@ AI-enabled decision support for the Kenya tuberculosis diagnostic cascade. DxInt
 
 The MVP for the stage 6 build of the ATF AI Challenge, built by the DxBridge AI team. The approved proposal lives in a separate repository, [dxintel-tb-diagnostic-intelligence](https://github.com/OumaCavin/dxintel-tb-diagnostic-intelligence), which holds the proposal, the evidence base and the diagrams for the whole system.
 
+![The DxIntel worklist](screenshots/worklist.png)
+
 ## What it does
 
 - Ranks presumptive TB cases for investigation with reason codes that name the national guidance behind each one, and shows whether the order came from the rules engine or from the fallback to the national algorithm.
