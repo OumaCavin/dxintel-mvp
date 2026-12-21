@@ -1,0 +1,31 @@
+app = "dxintel-mvp"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3000"
+  DATABASE_FILE = "/data/dxintel.db"
+  SESSION_DAYS = "7"
+  SECURE_COOKIES = "true"
+  DEMO_SEED = "true"
+  DEMO_EMAIL = "coordinator@dxbridge.ai"
+  DEMO_USERNAME = "coordinator"
+  DEMO_PASSWORD = "Dxintel!2026"
+  DEMO_ROLE = "county_coordinator"
+  DEMO_COUNTY = "Kisumu"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[mounts]]
+  source = "dxintel_data"
+  destination = "/data"
+
+[[volumes]]
+  source = "dxintel_data"

@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "DxIntel: AI-Enabled Multimodal TB Diagnostic Intelligence, MVP"
+abstract: "Decision support for the Kenya tuberculosis diagnostic cascade: a rules-based triage engine with reason codes, specimen routing, laboratory capacity and an audit trail. MVP build for the ATF AI Challenge."
+authors:
+  - family-names: Ouma
+    given-names: Cavin Otieno
+  - family-names: Kipyego
+    given-names: Brian
+  - family-names: Mwangi
+    given-names: Sharon
+  - family-names: Achieng
+    given-names: Joyrose
+  - family-names: Aywa
+    given-names: Ferdinand
+version: "0.1.0"
+date-released: "2026-12-21"
+license: Apache-2.0
+repository-code: "https://github.com/OumaCavin/dxintel-mvp"
+keywords:
+  - tuberculosis
+  - Kenya
+  - decision support
+  - public health
+  - clinical AI

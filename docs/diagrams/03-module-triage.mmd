@@ -1,0 +1,11 @@
+flowchart LR
+  Register["Presumptive register"] --> Rules["Rules baseline"]
+  Symptoms["Symptom screen"] --> Rules
+  HIV["HIV status"] --> Rules
+  CAD["CAD score and calibrated threshold"] --> Rules
+  Clinical["Age band, BMI, previous TB, contact"] --> Rules
+  Feasibility["Stock, instrument status, transport"] --> Rules
+  Rules --> Queue["Ranked worklist with reason codes"]
+  Queue --> Focal["Facility focal point accepts, reorders or overrides"]
+  Focal --> Audit["Audit log"]
+  Audit --> Review["Override pattern treated as model signal"]

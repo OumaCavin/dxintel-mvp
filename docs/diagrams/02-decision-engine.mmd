@@ -1,0 +1,11 @@
+flowchart TD
+  Start["Presumptive case in the register"] --> Check{"Symptom screen present and fresh?"}
+  Check -->|no| Fallback["National algorithm order<br/>engine_mode = fallback"]
+  Check -->|yes| Score["Rules baseline scoring"]
+  Score --> Withhold{"Optional feature stale?"}
+  Withhold -->|yes| Flag["Withhold that feature<br/>flag it on the worklist"]
+  Withhold -->|no| Reasons["Reason codes attached"]
+  Flag --> Reasons
+  Reasons --> Rank["Ranked by priority score"]
+  Rank --> Display["Worklist with reason codes,<br/>engine mode and audit trail"]
+  Fallback --> Display

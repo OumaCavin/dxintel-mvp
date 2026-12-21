@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DxIntel MVP</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">DX</span>
+        <div>
+          <h1>DxIntel</h1>
+          <p class="tagline">TB diagnostic cascade decision support</p>
+        </div>
+      </div>
+      <div id="session" class="session"></div>
+    </header>
+
+    <main>
+      <section id="signin" class="panel signin">
+        <h2>Sign in</h2>
+        <p class="muted">
+          DxIntel ranks the presumptive queue for investigation. It never issues a diagnosis and it
+          never replaces the national algorithm.
+        </p>
+        <form id="signin-form" autocomplete="off">
+          <label for="identifier">Email or username</label>
+          <input id="identifier" name="identifier" type="text" required autocomplete="username" />
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" required autocomplete="current-password" />
+          <button type="submit">Sign in</button>
+        </form>
+        <p id="signin-error" class="error" role="alert"></p>
+        <details class="demo">
+          <summary>Demonstration account</summary>
+          <p>
+            <strong>coordinator@dxbridge.ai</strong> with <strong>Dxintel!2026</strong>. The data is
+            synthetic and generated, not extracted from any national system.
+          </p>
+        </details>
+      </section>
+
+      <section id="app" class="app hidden">
+        <nav class="tabs" aria-label="Sections">
+          <button type="button" data-view="worklist" class="active">Worklist</button>
+          <button type="button" data-view="dashboard">Dashboard</button>
+          <button type="button" data-view="audit">Audit log</button>
+        </nav>
+        <div id="view" class="view"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

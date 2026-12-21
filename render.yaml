@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: dxintel-mvp
+    runtime: docker
+    plan: free
+    region: oregon
+    buildCommand: docker build -t dxintel-mvp .
+    startCommand: node server/start.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.19.0
+      - key: DATABASE_FILE
+        value: /app/data/dxintel.db
+      - key: SESSION_DAYS
+        value: 7
+      - key: SECURE_COOKIES
+        value: "true"
+      - key: DEMO_SEED
+        value: "true"
+      - key: DEMO_EMAIL
+        value: coordinator@dxbridge.ai
+      - key: DEMO_USERNAME
+        value: coordinator
+      - key: DEMO_PASSWORD
+        value: Dxintel!2026
+      - key: DEMO_ROLE
+        value: county_coordinator
+      - key: DEMO_COUNTY
+        value: Kisumu

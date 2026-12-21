@@ -1,0 +1,8 @@
+flowchart TD
+  Cabinet["Cabinet Secretary, county health<br/>management teams and DNTLD-P"] -->|data sharing agreement| Team["DxBridge AI, processor with no standing right to patient data"]
+  Team --> Purpose["Approved purpose only, no onward transfer"]
+  Purpose --> Store["Facility-scoped store, encrypted at rest"]
+  Store --> Work["Worklist, dashboard, audit console"]
+  Store --> Export["De-identified aggregate export to the partner"]
+  Work --> Escalate["Clinical escalation protocol<br/>through the named clinician on duty"]
+  Export --> Report["Monthly partner reporting pack"]

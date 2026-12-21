@@ -1,0 +1,11 @@
+flowchart TD
+  Collect["Specimen collected"] --> Checklist["Pre-analytical checklist"]
+  Checklist --> Risk{"Invalid risk at or above 0.5?"}
+  Risk -->|yes| FlagSpec["Quality flag raised"]
+  Risk -->|no| Choose
+  FlagSpec --> Choose["Choose the laboratory that can finish soonest"]
+  Choose --> Capacity{"Capacity and stock available?"}
+  Capacity -->|no| FallbackRoute["Hold and report the bottleneck"]
+  Capacity -->|yes| Assign["Assign target laboratory and transit method"]
+  Assign --> Track["Track collection, transit and receipt"]
+  Track --> Turnaround["Turnaround and rejection recorded"]

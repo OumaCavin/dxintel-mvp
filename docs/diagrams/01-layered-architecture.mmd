@@ -1,0 +1,39 @@
+flowchart TB
+  subgraph L4["Layer 4 - Delivery"]
+    Worklist["Facility worklist"]
+    Dashboard["County dashboard"]
+    CourierView["Courier and routing view"]
+    AuditConsole["Audit console"]
+  end
+
+  subgraph L3["Layer 3 - Decision engine"]
+    Rules["Rules engine with clinician-agreed weights"]
+    Model["Multimodal fusion model - not shipped"]
+    Fallback["Fallback to the national algorithm order"]
+    Gates["Calibration and subgroup release gates"]
+    Audit["Append-only audit log"]
+  end
+
+  subgraph L2["Layer 2 - Features and normalisation"]
+    Clinical["Clinical features"]
+    Imaging["Imaging and CAD features"]
+    Lab["Laboratory features"]
+    Ops["Operational features"]
+    Fresh["Freshness flags"]
+  end
+
+  subgraph L1["Layer 1 - Evidence ingestion"]
+    TIBUIn["TIBU extracts"]
+    TIBULIMSIn["TIBULIMS instrument and CAD events"]
+    KHIS2In["KHIS2 aggregates"]
+    FacilityIn["Facility working data"]
+    NetworkIn["Courier, stock and downtime records"]
+  end
+
+  L1 --> L2
+  L2 --> L3
+  L3 --> L4
+  Model -.->|not released| Rules
+  Fallback --> Rules
+  Gates --> Rules
+  Rules --> Audit

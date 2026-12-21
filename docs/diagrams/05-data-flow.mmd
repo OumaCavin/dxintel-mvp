@@ -1,0 +1,10 @@
+flowchart LR
+  TIBU["TIBU case-based extracts"] --> Norm["Normalisation and de-identification"]
+  TIBULIMS["TIBULIMS instrument and CAD events"] --> Norm
+  KHIS["KHIS2 quarterly aggregates"] --> Trend["Trend and reporting only"]
+  Facility["Facility working data"] --> Norm
+  Network["Courier, stock and downtime"] --> Norm
+  Norm --> Features["Feature set with freshness flags"]
+  Trend -.->|never used for live decisions| Features
+  Features --> Engine["Decision engine"]
+  Engine --> Audit["Audit log"]
